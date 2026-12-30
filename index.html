@@ -45,7 +45,47 @@ function renderSeeders(){const q=$('search').value.toLowerCase();$('seederList')
 $('addTask').onclick=async()=>{const title=$('taskTitle').value.trim();if(!title)return msg('taskMsg','Please enter task title.');const payload={title,description:$('taskDesc').value.trim(),threads_url:$('threadsUrl').value.trim(),tng_packet_url:$('packetUrl').value.trim(),target_count:Number($('target').value)||0,reward_per_person:Number($('reward').value)||0};const {error}=await supabase.from('tasks').insert(payload);msg('taskMsg',error?.message||'Task created.',error?'error':'success');if(!error){['taskTitle','taskDesc','threadsUrl','packetUrl','target','reward'].forEach(id=>$(id).value='');await refresh()}};
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function renderTasks(){const root=$('taskList');if(!tasks.length){root.innerHTML='<h2>Tasks</h2><div class="muted">No tasks yet.</div>';return}root.innerHTML='<h2>Tasks</h2>'+tasks.map(t=>'<div class="item"><div class="tasktitle">'+esc(t.title)+'</div><div class="muted">'+esc(t.description||'')+'</div><div class="links">'+(t.threads_url?'<a href="'+esc(t.threads_url)+'" target="_blank">Threads link</a> ':'')+(t.tng_packet_url?'<a href="'+esc(t.tng_packet_url)+'" target="_blank">TNG packet</a>':'')+'</div><div class="muted">Target: '+(t.target_count||0)+' · Reward: RM '+Number(t.reward_per_person||0).toFixed(2)+'</div><button class="small alt" data-open="'+t.id+'">Open checklist</button><div id="check-'+t.id+'"></div></div>').join('');root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openChecklist(b.dataset.open))}
-async function openChecklist(taskId){const box=$('check-'+taskId);const {data,error}=await supabase.from('task_seeders').select('*').eq('task_id',taskId);if(error){box.textContent=error.message;return}let rows=data||[];box.innerHTML='<div class="checkrow head"><div>SEEDER</div><div>TNG</div><div>REACTS</div></div>'+seeders.map(s=>{const r=rows.find(x=>x.seeder_id===s.id);return '<div class="checkrow"><div><div class="name">'+esc(s.tng_name)+'</div><div class="handle">'+esc(s.whatsapp_username||'')+'</div></div><input type="checkbox" aria-label="TNG claimed" data-id="'+s.id+'" data-field="tng_claimed" '+(r?.tng_claimed?'checked':'')+'><input type="checkbox" aria-label="Reacts done" data-id="'+s.id+'" data-field="reacts_done" '+(r?.reacts_done?'checked':'')+'></div>'}).join('');box.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=async()=>{const sid=c.dataset.id,field=c.dataset.field;let r=rows.find(x=>x.seeder_id===sid);if(!r){const ins=await supabase.from('task_seeders').insert({task_id:taskId,seeder_id:sid,[field]:c.checked}).select().single();if(ins.error){c.checked=!c.checked;alert(ins.error.message);return}rows.push(ins.data)}else{const up=await supabase.from('task_seeders').update({[field]:c.checked}).eq('id',r.id);if(up.error){c.checked=!c.checked;alert(up.error.message)}}})}
+async function openChecklist(taskId){
+  const box=$('check-'+taskId);
+  const {data,error}=await supabase.from('task_seeders').select('*').eq('task_id',taskId);
+  if(error){box.textContent=error.message;return}
+  let rows=data||[];
+  box.innerHTML='<div class="checkrow head"><div>SEEDER</div><div>TNG</div><div>REACTS</div></div>'+
+    seeders.map(s=>{
+      const r=rows.find(x=>String(x.seeder_id)===String(s.id));
+      return '<div class="checkrow"><div><div class="name">'+esc(s.tng_name)+'</div><div class="handle">'+esc(s.whatsapp_username||'')+'</div></div>'+
+        '<input type="checkbox" aria-label="TNG claimed" data-id="'+s.id+'" data-field="tng_claimed" '+(r?.tng_claimed?'checked':'')+'>'+
+        '<input type="checkbox" aria-label="Reacts done" data-id="'+s.id+'" data-field="reacts_done" '+(r?.reacts_done?'checked':'')+'></div>';
+    }).join('');
+  box.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=async()=>{
+    const sid=c.dataset.id,field=c.dataset.field,checked=c.checked,previous=!checked;
+    const controls=[...box.querySelectorAll('input[type=checkbox]')];
+    controls.forEach(x=>x.disabled=true);
+    try{
+      // Read the latest row so the other checkbox value is preserved.
+      const {data:existing,error:findError}=await supabase.from('task_seeders')
+        .select('*').eq('task_id',taskId).eq('seeder_id',sid).maybeSingle();
+      if(findError)throw findError;
+      const payload={
+        task_id:taskId,
+        seeder_id:sid,
+        tng_claimed:existing?.tng_claimed??false,
+        reacts_done:existing?.reacts_done??false
+      };
+      payload[field]=checked;
+      const {data:saved,error:saveError}=await supabase.from('task_seeders')
+        .upsert(payload,{onConflict:'task_id,seeder_id'}).select().single();
+      if(saveError)throw saveError;
+      rows=rows.filter(x=>String(x.seeder_id)!==String(sid));
+      rows.push(saved);
+    }catch(err){
+      c.checked=previous;
+      alert('Save failed: '+(err?.message||String(err)));
+    }finally{
+      controls.forEach(x=>x.disabled=false);
+    }
+  });
+}
 supabase.auth.onAuthStateChange(()=>setTimeout(session,0));session();
 </script>
 </body></html>
