@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071A3D"><title>Seeder Manager</title>
+<style>
+:root{--navy:#071A3D;--blue:#174EA6;--teal:#16A6B6;--mint:#73D9C2;--white:#E5FFF5;--ink:#102b45;--muted:#9bb8c8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,var(--navy),#0b3267 60%,#0d526b);color:var(--white);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;min-height:100vh}
+header{padding:22px 18px 16px;position:sticky;top:0;background:#071a3df2;backdrop-filter:blur(12px);z-index:2;border-bottom:1px solid #ffffff20}
+.brand{font-size:22px;font-weight:600;letter-spacing:-.4px}.sub{font-size:12px;color:#a8d5df;margin-top:4px}
+main{max-width:760px;margin:auto;padding:18px 14px 48px}.panel{background:#e5fff5f2;color:var(--ink);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 12px 32px #00152a40}
+h2{font-size:17px;margin:0 0 12px;color:var(--navy)}input,textarea{width:100%;padding:12px 13px;border:1px solid #c6dcd9;border-radius:12px;background:#fff;color:#102b45;font:inherit;margin:5px 0 9px;min-width:0}textarea{resize:vertical;min-height:62px}
+button{border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:white;font:600 14px inherit;cursor:pointer}button.alt{background:#d6f4ed;color:var(--navy);border:1px solid #a7d9d0}button.small{padding:7px 10px;font-size:12px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}.tabs button.active{background:var(--teal);color:var(--navy)}
+.hidden{display:none!important}.muted{color:#547080;font-size:12px}.item{padding:11px 0;border-top:1px solid #c9dedb}.name{font-weight:600}.handle{font-size:12px;color:#547080;margin-top:3px}.checkrow{display:grid;grid-template-columns:minmax(0,1fr) 64px 76px;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #c9dedb}.checkrow.head{font-size:12px;font-weight:700;color:#547080}.checkrow input[type=checkbox]{width:22px;height:22px;accent-color:#16a6b6;margin:0;justify-self:center}.pill{font-size:11px;border-radius:99px;padding:4px 8px;background:#d2f4ec;color:#075b62;display:inline-block}.tasktitle{font-weight:650}.links a{color:#174ea6;overflow-wrap:anywhere;font-size:12px}.status{font-size:12px;color:#547080;margin:8px 0}.auth{max-width:440px;margin:12vh auto;padding:18px}.auth h1{font-size:24px;color:var(--navy)}.error{color:#a3263a;font-size:12px;white-space:pre-wrap}.success{color:#087b68;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="brand">Seeder Manager</div><div class="sub">Manage seeder names · tasks · checklist</div></header>
+<main>
+<section id="auth" class="panel auth"><h1>Welcome 👋</h1><p class="muted">Log masuk atau daftar akaun untuk mula.</p><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><div class="row"><button id="login">Log masuk</button><button class="alt" id="signup">Daftar</button></div><p id="authMsg" class="status"></p></section>
+<section id="app" class="hidden">
+<div class="row" style="margin-bottom:12px"><div id="welcome" class="sub">Your workspace</div><button id="logout" class="alt small" style="flex:0 0 auto">Log keluar</button></div>
+<div class="tabs"><button class="active" data-tab="tasks">Tasks</button><button data-tab="seeders">Master Seeder</button></div>
+<section id="tasksTab">
+<div class="panel"><h2>Create task</h2><input id="taskTitle" placeholder="Task title (contoh: Like, Komen & Repost)"><textarea id="taskDesc" placeholder="Description (optional)"></textarea><input id="threadsUrl" type="url" placeholder="Threads share URL"><input id="packetUrl" type="url" placeholder="TNG Money Packet URL"><div class="row"><input id="target" type="number" min="1" placeholder="Target count"><input id="reward" type="number" min="0" step="0.01" placeholder="RM / person"></div><button id="addTask">Create task</button><div id="taskMsg" class="status"></div></div>
+<div id="taskList" class="panel"><h2>Tasks</h2><div class="muted">Loading…</div></div>
+</section>
+<section id="seedersTab" class="hidden"><div class="panel"><h2>Add seeder</h2><input id="tngName" placeholder="TNG name (unique)"><input id="waName" placeholder="WhatsApp username"><button id="addSeeder">Add seeder</button><div id="seederMsg" class="status"></div></div><div class="panel"><h2>Master Seeder</h2><input id="search" placeholder="Search TNG name or WhatsApp username"><div id="seederList"></div></div></section>
+</section>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://ewaazhlvkyjmuhcozbac.supabase.co','sb_publishable__alQUcegBlIwq_JfheI63Q_sWaoj_EQ');
+const $=id=>document.getElementById(id);let user=null,seeders=[],tasks=[];
+function msg(id,text,cls='status'){ $(id).className=cls;$(id).textContent=text }
+async function refresh(){const [s,t]=await Promise.all([supabase.from('seeders').select('*').order('tng_name'),supabase.from('tasks').select('*').order('created_at',{ascending:false})]);if(s.error||t.error){msg('taskMsg',(s.error||t.error).message,'error');return}seeders=s.data||[];tasks=t.data||[];renderSeeders();renderTasks()}
+async function session(){const {data}=await supabase.auth.getSession();user=data.session?.user||null;$('auth').classList.toggle('hidden',!!user);$('app').classList.toggle('hidden',!user);if(user){$('welcome').textContent=user.email||'Workspace';await refresh()}}
+$('login').onclick=async()=>{const {error}=await supabase.auth.signInWithPassword({email:$('email').value,password:$('password').value});msg('authMsg',error?.message||'Logged in');if(!error)session()};
+$('signup').onclick=async()=>{const {data,error}=await supabase.auth.signUp({email:$('email').value,password:$('password').value});msg('authMsg',error?.message||(data.session?'Account created.':'Account created. Check email to confirm, then log in.'))};
+$('logout').onclick=async()=>{await supabase.auth.signOut();session()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('tasksTab').classList.toggle('hidden',b.dataset.tab!=='tasks');$('seedersTab').classList.toggle('hidden',b.dataset.tab!=='seeders')});
+$('addSeeder').onclick=async()=>{const tng_name=$('tngName').value.trim(),whatsapp_username=$('waName').value.trim();if(!tng_name)return msg('seederMsg','Please enter TNG name.');const {error}=await supabase.from('seeders').insert({tng_name,whatsapp_username});msg('seederMsg',error?.message||'Seeder added.',error?'error':'success');if(!error){$('tngName').value='';$('waName').value='';await refresh()}};
+$('search').oninput=renderSeeders;
+function renderSeeders(){const q=$('search').value.toLowerCase();$('seederList').innerHTML=seeders.filter(s=>(s.tng_name||'').toLowerCase().includes(q)||(s.whatsapp_username||'').toLowerCase().includes(q)).map(s=>'<div class="item"><div class="name">'+esc(s.tng_name)+'</div><div class="handle">'+esc(s.whatsapp_username||'')+'</div></div>').join('')||'<div class="muted">No seeders found.</div>'}
+$('addTask').onclick=async()=>{const title=$('taskTitle').value.trim();if(!title)return msg('taskMsg','Please enter task title.');const payload={title,description:$('taskDesc').value.trim(),threads_url:$('threadsUrl').value.trim(),tng_packet_url:$('packetUrl').value.trim(),target_count:Number($('target').value)||0,reward_per_person:Number($('reward').value)||0};const {error}=await supabase.from('tasks').insert(payload);msg('taskMsg',error?.message||'Task created.',error?'error':'success');if(!error){['taskTitle','taskDesc','threadsUrl','packetUrl','target','reward'].forEach(id=>$(id).value='');await refresh()}};
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function renderTasks(){const root=$('taskList');if(!tasks.length){root.innerHTML='<h2>Tasks</h2><div class="muted">No tasks yet.</div>';return}root.innerHTML='<h2>Tasks</h2>'+tasks.map(t=>'<div class="item"><div class="tasktitle">'+esc(t.title)+'</div><div class="muted">'+esc(t.description||'')+'</div><div class="links">'+(t.threads_url?'<a href="'+esc(t.threads_url)+'" target="_blank">Threads link</a> ':'')+(t.tng_packet_url?'<a href="'+esc(t.tng_packet_url)+'" target="_blank">TNG packet</a>':'')+'</div><div class="muted">Target: '+(t.target_count||0)+' · Reward: RM '+Number(t.reward_per_person||0).toFixed(2)+'</div><button class="small alt" data-open="'+t.id+'">Open checklist</button><div id="check-'+t.id+'"></div></div>').join('');root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openChecklist(b.dataset.open))}
+async function openChecklist(taskId){const box=$('check-'+taskId);const {data,error}=await supabase.from('task_seeders').select('*').eq('task_id',taskId);if(error){box.textContent=error.message;return}let rows=data||[];box.innerHTML='<div class="checkrow head"><div>SEEDER</div><div>TNG</div><div>REACTS</div></div>'+seeders.map(s=>{const r=rows.find(x=>x.seeder_id===s.id);return '<div class="checkrow"><div><div class="name">'+esc(s.tng_name)+'</div><div class="handle">'+esc(s.whatsapp_username||'')+'</div></div><input type="checkbox" aria-label="TNG claimed" data-id="'+s.id+'" data-field="tng_claimed" '+(r?.tng_claimed?'checked':'')+'><input type="checkbox" aria-label="Reacts done" data-id="'+s.id+'" data-field="reacts_done" '+(r?.reacts_done?'checked':'')+'></div>'}).join('');box.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=async()=>{const sid=c.dataset.id,field=c.dataset.field;let r=rows.find(x=>x.seeder_id===sid);if(!r){const ins=await supabase.from('task_seeders').insert({task_id:taskId,seeder_id:sid,[field]:c.checked}).select().single();if(ins.error){c.checked=!c.checked;alert(ins.error.message);return}rows.push(ins.data)}else{const up=await supabase.from('task_seeders').update({[field]:c.checked}).eq('id',r.id);if(up.error){c.checked=!c.checked;alert(up.error.message)}}})}
+supabase.auth.onAuthStateChange(()=>setTimeout(session,0));session();
+</script>
+</body></html>
