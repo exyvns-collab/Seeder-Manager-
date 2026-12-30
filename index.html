@@ -33,7 +33,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const supabase=createClient('https://ewaazhlvkyjmuhcozbac.supabase.co','sb_publishable__alQUcegBlIwq_JfheI63Q_sWaoj_EQ');
 const $=id=>document.getElementById(id);let user=null,seeders=[],tasks=[];
 function msg(id,text,cls='status'){ $(id).className=cls;$(id).textContent=text }
-async function refresh(){const [s,t]=await Promise.all([supabase.from('seeders').select('*').order('tng_name'),supabase.from('tasks').select('*').order('created_at',{ascending:false})]);if(s.error||t.error){msg('taskMsg',(s.error||t.error).message,'error');return}seeders=s.data||[];tasks=t.data||[];renderSeeders();renderTasks()}
+async function refresh(){const [s,t]=await Promise.all([supabase.from('seeders').select('*').order('created_at',{ascending:false}),supabase.from('tasks').select('*').order('created_at',{ascending:false})]);if(s.error||t.error){msg('taskMsg',(s.error||t.error).message,'error');return}seeders=s.data||[];tasks=t.data||[];renderSeeders();renderTasks()}
 async function session(){const {data}=await supabase.auth.getSession();user=data.session?.user||null;$('auth').classList.toggle('hidden',!!user);$('app').classList.toggle('hidden',!user);if(user){$('welcome').textContent=user.email||'Workspace';await refresh()}}
 $('login').onclick=async()=>{const {error}=await supabase.auth.signInWithPassword({email:$('email').value,password:$('password').value});msg('authMsg',error?.message||'Logged in');if(!error)session()};
 $('signup').onclick=async()=>{const {data,error}=await supabase.auth.signUp({email:$('email').value,password:$('password').value});msg('authMsg',error?.message||(data.session?'Account created.':'Account created. Check email to confirm, then log in.'))};
