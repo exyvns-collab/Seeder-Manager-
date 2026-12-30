@@ -12,37 +12,52 @@ main{max-width:760px;margin:auto;padding:20px 14px 48px}.panel{background:rgba(2
 h2{font-size:17px;margin:0 0 14px;color:var(--white);font-weight:650;letter-spacing:-.2px}input,textarea{width:100%;padding:13px 14px;border:1px solid rgba(255,255,255,.22);border-radius:13px;background:rgba(255,255,255,.94);color:#15183E;font:inherit;margin:5px 0 10px;min-width:0;box-shadow:inset 0 1px 2px rgba(16,43,69,.035)}textarea{resize:vertical;min-height:62px}
 button{border:0;border-radius:12px;padding:12px 16px;background:var(--blue);color:#04045E;font:600 14px "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(2,80,176,.16)}button.alt{background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.22);box-shadow:none}button.small{padding:7px 10px;font-size:12px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}.tabs button.active{background:var(--teal);color:#04045E;box-shadow:0 5px 16px rgba(208,255,65,.2)}
 .hidden{display:none!important}.muted{color:#C0C5E2;font-size:12px}.item{padding:12px 0;border-top:1px solid rgba(255,255,255,.16)}.name{font-weight:600}.seeder-line{display:flex;align-items:center;justify-content:space-between;gap:10px}.seeder-actions{display:flex;gap:6px;flex-shrink:0;align-items:center}.icon-btn{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(255,255,255,.10);color:#F4F6FF;border:1px solid rgba(255,255,255,.22);box-shadow:none}.icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon-btn.delete{color:#ff9aab;border-color:rgba(255,154,171,.35)}.seeder-count{font-size:12px;color:#C0C5E2;margin:-5px 0 12px}.edit-fields{margin-top:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}.edit-fields input{margin-bottom:7px}.edit-fields .row{justify-content:flex-end}.edit-fields .row button{flex:0 0 auto}.handle{font-size:12px;color:#B7BBD8;margin-top:3px}.checkrow{display:grid;grid-template-columns:minmax(0,1fr) 64px 76px;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #c9dedb}.checkrow.head{font-size:12px;font-weight:700;color:#D1D5F0}.checkrow input[type=checkbox]{width:22px;height:22px;accent-color:#B9FA3C;margin:0;justify-self:center}.seeder-checks{display:grid;grid-template-columns:minmax(0,1fr) 48px 62px;gap:8px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.13)}.seeder-checks input[type=checkbox]{width:22px;height:22px;accent-color:#B9FA3C;margin:0;justify-self:center}.check-summary{font-size:12px;color:#C0C5E2;margin:0}.reset-area{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:10px}.reset-button{width:100%;background:#ffcf5a;color:#29203f}.tabs button.active{background:var(--teal);color:#04045E}.manage-actions{display:flex;gap:8px;margin-top:8px}.manage-actions button{flex:1}.pill{font-size:11px;border-radius:99px;padding:4px 8px;background:var(--teal);color:#173400;display:inline-block}.tasktitle{font-weight:650}.links a{color:#B9FA3C;overflow-wrap:anywhere;font-size:12px}.status{font-size:12px;color:#547080;margin:8px 0}.auth{max-width:440px;margin:12vh auto;padding:18px}.auth h1{font-size:24px;color:#04045E}.error{color:#a3263a;font-size:12px;white-space:pre-wrap}.success{color:#087b68;font-size:12px}
+.checkrow{display:grid;grid-template-columns:minmax(0,1fr) 42px 56px;gap:9px;align-items:center;padding:11px 4px;border-top:1px solid rgba(198,208,221,.13)}
+.checkrow.head{padding:10px 4px;border-top:1px solid rgba(198,208,221,.2);border-bottom:1px solid rgba(198,208,221,.2);font-size:10px;letter-spacing:.08em;color:#AEB9D8}
+.checkrow input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:1.5px solid rgba(226,233,255,.65);border-radius:5px;background:rgba(255,255,255,.08);margin:0;justify-self:center;display:grid;place-items:center;cursor:pointer;box-shadow:none}
+.checkrow input[type=checkbox]:checked{background:#B9FA3C;border-color:#B9FA3C}
+.checkrow input[type=checkbox]:checked:after{content:"";width:5px;height:9px;border:solid #04045E;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-2px}
+.checkrow input[type=checkbox]:focus-visible{outline:2px solid #B9FA3C;outline-offset:3px}
+.seeder-info{min-width:0}.checkrow .name{font-size:13px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}.checkrow .handle{font-size:10px;line-height:1.35;color:#AAB5D4;overflow-wrap:anywhere;margin-top:3px}
+.check-summary{font-size:11px;letter-spacing:.02em;color:#AEB9D8;margin:0}
+.panel{padding:16px;border-radius:18px}.reset-area{margin-top:16px;padding-top:14px;border-top:1px solid rgba(198,208,221,.14);gap:9px}.reset-button{background:rgba(255,207,90,.13);color:#FFDA83;border:1px solid rgba(255,207,90,.38);box-shadow:none}
+.register-count{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;margin:0 0 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.05);font-size:12px;color:#B8C4E0}
+.register-count strong{font-size:18px;color:#B9FA3C;font-weight:650}
+.tabs{gap:7px}.tabs button{padding:11px 10px;font-size:13px;border-radius:11px}
+#mainPage .panel h2,#managePage .panel h2{margin-bottom:10px}
+#search,#manageSearch{margin-top:8px}
+@media(max-width:420px){main{padding:14px 10px 36px}.panel{padding:14px}.checkrow{grid-template-columns:minmax(0,1fr) 38px 50px;gap:7px}.checkrow .name{font-size:12px}.checkrow .handle{font-size:10px}}
 </style>
 </head>
 <body>
-<header><div class="brand">Seeder Manager</div><div class="sub">Manage seeder names · TNG · Reacts</div></header>
+<header><div class="brand">Seeder Manager</div><div class="sub">Seeder directory · TNG tracking · Reacts tracking</div></header>
 <main>
-<section id="auth" class="panel auth"><h1>Welcome 👋</h1><p class="muted">Log masuk atau daftar akaun untuk mula.</p><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><div class="row"><button id="login">Log masuk</button><button class="alt" id="signup">Daftar</button></div><p id="authMsg" class="status"></p></section>
+<section id="auth" class="panel auth"><h1>Welcome</h1><p class="muted">Sign in atau daftar akaun untuk mula.</p><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><div class="row"><button id="login">Log masuk</button><button class="alt" id="signup">Create account</button></div><p id="authMsg" class="status"></p></section>
 <section id="app" class="hidden">
-<div class="row" style="margin-bottom:12px"><div id="welcome" class="sub">Your workspace</div><button id="logout" class="alt small" style="flex:0 0 auto">Log keluar</button></div>
-<nav class="tabs"><button class="active" data-page="mainPage">Main Page</button><button class="alt" data-page="managePage">Register Seeder</button></nav>
+<div class="row" style="margin-bottom:12px"><div id="welcome" class="sub">Your workspace</div><button id="logout" class="alt small" style="flex:0 0 auto">Log out</button></div>
+<nav class="tabs"><button class="active" data-page="mainPage">Dashboard</button><button class="alt" data-page="managePage">Manage Seeders</button></nav>
 <section id="mainPage">
  <div class="panel">
-  <h2>Senarai Seeder</h2>
-  <div id="seederCount" class="seeder-count">Jumlah Seeder: 0</div>
+  <h2>Seeder Checklist</h2>
+  <div id="seederCount" class="seeder-count">Total seeders: 0</div>
   <div id="checkSummary" class="check-summary" style="margin-bottom:12px">TNG: 0 · Reacts: 0</div>
-  <input id="search" placeholder="Search TNG name or WhatsApp username">
+  <input id="search" placeholder="Search seeder name or WhatsApp username">
   <div class="checkrow head"><div>SEEDER</div><div>TNG</div><div>REACTS</div></div>
   <div id="seederList"></div>
-  <div class="reset-area"><div class="muted">Tekan reset apabila mula task baharu.</div><button id="resetChecks" class="reset-button">Reset semua checkbox</button></div>
+  <div class="reset-area"><div class="muted">Start a new task? Clear all checklist marks below.</div><button id="resetChecks" class="reset-button">Reset checklist</button></div>
  </div>
 </section>
 <section id="managePage" class="hidden">
  <div class="panel">
-  <h2>Register Seeder</h2>
-  <input id="tngName" placeholder="TNG name (unique)">
+  <h2>Register New Seeder</h2>
+  <div class="register-count">Total registered seeders <strong id="registerCount">0</strong></div><input id="tngName" placeholder="TNG name (unique)">
   <input id="waName" placeholder="WhatsApp username">
-  <button id="addSeeder">Register seeder</button>
+  <button id="addSeeder">Add seeder</button>
   <div id="seederMsg" class="status"></div>
  </div>
  <div class="panel">
-  <h2>Manage Seeder Details</h2>
-  <div class="muted" style="margin-bottom:10px">Edit atau delete maklumat seeder yang telah didaftarkan.</div>
+  <h2>Seeder Directory</h2>
+  <div class="muted" style="margin-bottom:10px">Update or remove registered seeder details.</div>
   <input id="manageSearch" placeholder="Search TNG name or WhatsApp username">
   <div id="manageSeederList"></div>
  </div>
@@ -64,9 +79,10 @@ $('search').oninput=renderSeeders;$('manageSearch').oninput=renderManageSeeders;
 function showPage(page){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('mainPage').classList.toggle('hidden',page!=='mainPage');$('managePage').classList.toggle('hidden',page!=='managePage');if(page==='managePage')renderManageSeeders()}
 function renderSeeders(){
  const q=$('search').value.toLowerCase(),filtered=seeders.filter(s=>(s.tng_name||'').toLowerCase().includes(q)||(s.whatsapp_username||'').toLowerCase().includes(q));
- $('seederCount').textContent='Jumlah Seeder: '+seeders.length;
+ $('seederCount').textContent='Total seeders: '+seeders.length;
+ $('registerCount').textContent=seeders.length;
  $('checkSummary').textContent='TNG: '+Object.values(checkState).filter(x=>x.tng).length+' · Reacts: '+Object.values(checkState).filter(x=>x.reacts).length;
- $('seederList').innerHTML=filtered.map(s=>{const state=checkState[String(s.id)]||{};return '<div class="checkrow"><div><div class="name">'+esc(s.tng_name)+'</div><div class="handle">'+esc(s.whatsapp_username||'')+'</div></div><input type="checkbox" aria-label="TNG" data-check="'+s.id+'" data-kind="tng" '+(state.tng?'checked':'')+'><input type="checkbox" aria-label="Reacts" data-check="'+s.id+'" data-kind="reacts" '+(state.reacts?'checked':'')+'></div>'}).join('')||'<div class="muted" style="padding:14px 0">No seeders found.</div>';
+ $('seederList').innerHTML=filtered.map(s=>{const state=checkState[String(s.id)]||{};return '<div class="checkrow"><div class="seeder-info"><div class="name">'+esc(s.tng_name)+'</div><div class="handle">'+esc(s.whatsapp_username||'')+'</div></div><input type="checkbox" aria-label="TNG" data-check="'+s.id+'" data-kind="tng" '+(state.tng?'checked':'')+'><input type="checkbox" aria-label="Reacts" data-check="'+s.id+'" data-kind="reacts" '+(state.reacts?'checked':'')+'></div>'}).join('')||'<div class="muted" style="padding:14px 0">No seeders found.</div>';
  $('seederList').querySelectorAll('[data-check]').forEach(box=>box.onchange=()=>{const id=String(box.dataset.check),kind=box.dataset.kind;checkState[id]=checkState[id]||{};checkState[id][kind]=box.checked;renderSeeders()});
 }
 function renderManageSeeders(){
@@ -77,7 +93,7 @@ function renderManageSeeders(){
  $('manageSeederList').querySelectorAll('[data-save]').forEach(b=>b.onclick=async()=>{const id=b.dataset.save,tng_name=$('edit-tng-'+id).value.trim(),whatsapp_username=$('edit-wa-'+id).value.trim();if(!tng_name){msg('edit-msg-'+id,'TNG name cannot be empty.','error');return}b.disabled=true;b.textContent='Saving…';const {error}=await supabase.from('seeders').update({tng_name,whatsapp_username}).eq('id',id);if(error){msg('edit-msg-'+id,error.message,'error');b.disabled=false;b.textContent='Save changes';return}const item=seeders.find(x=>String(x.id)===String(id));if(item){item.tng_name=tng_name;item.whatsapp_username=whatsapp_username}renderSeeders();renderManageSeeders();msg('seederMsg','Seeder details updated.','success')});
  $('manageSeederList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{const id=b.dataset.delete,item=seeders.find(x=>String(x.id)===String(id)),label=item?.tng_name||'this seeder';if(!confirm('Delete '+label+'? This action cannot be undone.'))return;b.disabled=true;const {error}=await supabase.from('seeders').delete().eq('id',id);if(error){alert('Unable to delete seeder: '+error.message+'\\nExisting checklist records may be preventing deletion. No related records were intentionally removed.');b.disabled=false;return}seeders=seeders.filter(x=>String(x.id)!==String(id));delete checkState[String(id)];renderSeeders();renderManageSeeders();msg('seederMsg','Seeder deleted.','success')});
 }
-$('resetChecks').onclick=()=>{if(!confirm('Reset semua checkbox TNG dan Reacts untuk task baharu?'))return;checkState={};renderSeeders();msg('seederMsg','Semua checkbox telah direset.','success')};
+$('resetChecks').onclick=()=>{if(!confirm('Start a new task and clear all TNG and Reacts checkboxes?'))return;checkState={};renderSeeders();msg('seederMsg','Checklist reset successfully.','success')};
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 supabase.auth.onAuthStateChange(()=>setTimeout(session,0));session();
 </script>
